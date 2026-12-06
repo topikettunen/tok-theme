@@ -2,7 +2,7 @@
 
 ;; Author: Topi Kettunen <topi@topikettunen.com>
 ;; URL: https://github.com/topikettunen/tok-theme
-;; Version: 0.3
+;; Version: 0.4
 ;; Package-Requires: ((emacs "27.0"))
 
 ;; This is free and unencumbered software released into the public domain.
@@ -48,14 +48,13 @@
   :type 'boolean)
 
 (deftheme tok
-  "Minimal monochromatic theme for Emacs in the spirit of Zmacs and
-Smalltalk-80"
+  "Minimal monochromatic theme with restrained color highlights."
   :kind 'color-scheme)
 
 (let* ((class '((class color) (min-colors 89)))
        (bg    (if tok-theme-dark "black" "white"))
        (fg    (if tok-theme-dark "white" "black"))
-       (dim-1 (if tok-theme-dark "grey15" "grey90"))
+       (dim-1 (if tok-theme-dark "grey15" "grey95"))
        (dim-2 (if tok-theme-dark "grey25" "grey80"))
        (dim-3 (if tok-theme-dark "grey35" "grey70"))
        (dim-4 (if tok-theme-dark "grey45" "grey60"))
@@ -75,6 +74,12 @@ Smalltalk-80"
    `(dired-broken-symlink ((,class (:inherit error))))
    `(dired-directory ((,class (:weight bold))))
    `(escape-glyph ((,class (:italic t :foreground ,string))))
+   `(erc-button-nick-default-face ((t nil)))
+   `(erc-current-nick-face ((,class (:weight bold))))
+   `(erc-input-face ((t nil)))
+   `(erc-my-nick-face ((,class (:weight bold))))
+   `(erc-notice-face ((,class (:foreground ,dim-4))))
+   `(erc-prompt-face ((t nil)))
    `(erc-timestamp-face ((t nil)))
    `(error ((,class (:weight bold :foreground "red"))))
    `(font-lock-builtin-face ((t nil)))
@@ -104,6 +109,22 @@ Smalltalk-80"
    `(link ((,class (:underline t))))
    `(magit-diff-file-heading ((t nil)))
    `(magit-section-heading ((,class (:weight bold))))
+   `(magit-diff-added ((,class (:extend t :foreground "green3"))))
+   `(magit-diff-added-highlight ((,class (:extend t :foreground "green3" :background ,dim-1))))
+   `(magit-diff-added-indicator ((,class (:foreground "green3"))))
+   `(magit-diff-removed ((,class (:extend t :foreground "red3"))))
+   `(magit-diff-removed-highlight ((,class (:extend t :foreground "red3" :background ,dim-1))))
+   `(magit-diff-removed-indicator ((,class (:foreground "red3"))))
+   `(magit-diff-context ((,class (:extend t))))
+   `(magit-diff-context-highlight ((,class (:extend t :background ,dim-1))))
+   `(magit-diff-hunk-heading ((,class (:extend t :foreground ,dim-4 :background ,dim-1))))
+   `(magit-diff-hunk-heading-highlight ((,class (:extend t :foreground ,fg :background ,dim-2))))
+   `(magit-diff-file-heading ((,class (:extend t :weight bold))))
+   `(magit-diff-file-heading-highlight ((,class (:extend t :background ,dim-1))))
+   `(magit-diff-hunk-region ((,class (:extend t :inherit bold))))
+   `(magit-section-highlight ((,class (:extend t :background ,dim-1))))
+   `(magit-section-heading ((,class (:weight bold :extend t))))
+   `(magit-section-heading-selection ((,class (:extend t :foreground ,fg :background ,dim-2))))
    `(markdown-blockquote-face ((t nil)))
    `(markdown-header-delimiter-face ((t nil)))
    `(markdown-header-face ((,class (:inherit outline-1))))
